@@ -1,0 +1,153 @@
+:root{
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #222;
+  --accent: #ef4444;
+  --glass: rgba(255,255,255,0.6);
+}
+body.dark{
+  --bg: #0b1020;
+  --card: #0f1724;
+  --text: #e6eef8;
+  --accent: #ff6b6b;
+  --glass: rgba(255,255,255,0.04);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Layout básico e background com overlay leve */
+.hero-bg{
+  position: relative;
+  min-height: 60vh;
+  background-image: url('/static/img/home-bg.jpg'); /* substitua */
+  background-size: cover;
+  background-position: center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 4rem 1rem;
+}
+.hero-bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+  mix-blend-mode:multiply;
+}
+
+/* Container do conteúdo, colocado acima do overlay */
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1100px;
+  padding:2rem;
+  background: var(--glass);
+  border-radius:12px;
+  box-shadow: 0 6px 24px rgba(2,6,23,0.35);
+  backdrop-filter: blur(6px);
+  color:var(--text);
+  display:flex;
+  gap:2rem;
+  align-items:center;
+}
+
+/* Cards / animações */
+.card{
+  background: var(--card);
+  color: var(--text);
+  padding:1rem;
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.18);
+}
+
+/* Fade-in on load */
+.fade-in{
+  opacity:0;
+  transform: translateY(8px);
+  animation: fadeInUp .6s ease forwards;
+}
+@keyframes fadeInUp{
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* Pokébola CSS */
+.pokeball{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  position:relative;
+  display:inline-block;
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,0.06);
+  transition: transform .5s cubic-bezier(.2,.9,.2,1);
+}
+.pokeball .top{
+  position:absolute;
+  left:0; right:0; top:0;
+  height:50%;
+  background: linear-gradient(#ff5b5b, #d43a3a);
+  border-top-left-radius:50%;
+  border-top-right-radius:50%;
+}
+.pokeball .bottom{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:50%;
+  background: linear-gradient(#fff, #eee);
+  border-bottom-left-radius:50%;
+  border-bottom-right-radius:50%;
+}
+.pokeball .stripe{
+  position:absolute;
+  left:0; right:0; top:50%;
+  height:14%;
+  transform: translateY(-50%);
+  background: #222;
+}
+.pokeball .center{
+  position:absolute;
+  left:50%; top:50%;
+  width:36%;
+  height:36%;
+  border-radius:50%;
+  transform: translate(-50%,-50%);
+  background: #fff;
+  border: 6px solid #222;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.pokeball .center::after{
+  content:"";
+  position:absolute;
+  left:50%; top:50%;
+  width:46%;
+  height:46%;
+  border-radius:50%;
+  transform: translate(-50%,-50%);
+  background: #fff;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08);
+}
+
+/* Spin keyframes */
+@keyframes spin360{
+  to{ transform: rotate(360deg); }
+}
+.pokeball.spin{
+  animation: spin360 1.6s linear infinite;
+  transform-origin:center;
+}
+
+/* Hover spin */
+.pokeball:hover{
+  transform: scale(1.06) rotate(6deg);
+}
+
+/* Small responsive tweaks */
+@media (max-width:800px){
+  .hero-content{ flex-direction:column; text-align:center; }
+  .pokeball{ width:92px; height:92px; }
+}

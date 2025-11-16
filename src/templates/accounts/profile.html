@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Perfil{% endblock %}
+{% block content %}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white text-center fw-bold">
+                    Perfil do Treinador
+                </div>
+
+                <div class="card-body text-center">
+
+                    <!-- Avatar -->
+                    <img src="{% static 'images/ash.jpg' %}"
+                         alt="Avatar do Treinador"
+                         class="rounded-circle mb-3 shadow"
+                         width="120" height="120">
+
+                    <h2 class="h4 mb-3">{{ user.username }}</h2>
+
+                    <p class="mb-1">
+                        <strong>Email:</strong>
+                        {{ user.email|default:"Não informado" }}
+                    </p>
+
+                    <p class="mb-3">
+                        <strong>Saldo de Berries:</strong> 🫐 1500
+                    </p>
+
+                    <p class="fst-italic text-muted">
+                        “Um treinador destemido, pronto para dominar o mundo!”
+                    </p>
+
+                    <a href="#" class="btn btn-outline-primary mt-3" disabled>
+                        ✏️ Editar Perfil
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
